@@ -1,6 +1,4 @@
-use std::os::fd::AsRawFd;
-
-use eframe::egui::{self, TextBuffer};
+use eframe::egui;
 
 fn main() -> eframe::Result<()> {
     let options = eframe::NativeOptions::default();
@@ -53,7 +51,7 @@ impl eframe::App for CalculatorApp {
                     }
                 }
                 ui.end_row();
-                for button in ["9", "0", ".", "+/-"] {
+                for button in ["+/-", "0", ".", "="] {
                     if ui.button(button).clicked() {
                         self.button_pressed(button);
                     }
@@ -84,7 +82,7 @@ impl CalculatorApp {
             }
             "=" => todo!(),
             "." => todo!(),
-            "+" | "-" | "*" | "/" => self.display = format!("{} {} ", self.display, button),
+            "+" | "-" | "*" | "/" => self.display.push_str(&format!(" {} ", button)),
             _ => {
                 if self.display == "0" {
                     self.display = button.to_owned()
